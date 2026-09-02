@@ -83,8 +83,8 @@ def signed_get(path: str, extra_params: dict = None) -> dict:
         params.update(extra_params)
     sig = make_signature("GET", path, params)
     headers = {
-        "PIONEX-KEY": API_KEY,
-        "PIONEX-SIGNATURE": sig,
+        "WEBOT-KEY": API_KEY,
+        "WEBOT-SIGNATURE": sig,
     }
     resp = requests.get(f"{BASE_URL}{path}", params=params, headers=headers, verify=False)
     return resp.status_code, parse_response(resp)
@@ -97,8 +97,8 @@ def signed_post(path: str, body: dict, extra_params: dict = None) -> dict:
     body_str = json.dumps(body, separators=(",", ":"))
     sig = make_signature("POST", path, params, body_str)
     headers = {
-        "PIONEX-KEY": API_KEY,
-        "PIONEX-SIGNATURE": sig,
+        "WEBOT-KEY": API_KEY,
+        "WEBOT-SIGNATURE": sig,
         "Content-Type": "application/json",
     }
     resp = requests.post(f"{BASE_URL}{path}", params=params, headers=headers, data=body_str, verify=False)
@@ -112,8 +112,8 @@ def signed_delete(path: str, body: dict, extra_params: dict = None) -> dict:
     body_str = json.dumps(body, separators=(",", ":"))
     sig = make_signature("DELETE", path, params, body_str)
     headers = {
-        "PIONEX-KEY": API_KEY,
-        "PIONEX-SIGNATURE": sig,
+        "WEBOT-KEY": API_KEY,
+        "WEBOT-SIGNATURE": sig,
         "Content-Type": "application/json",
     }
     resp = requests.delete(f"{BASE_URL}{path}", params=params, headers=headers, data=body_str, verify=False)
